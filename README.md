@@ -15,6 +15,26 @@
 - Compact tooltips, expanded player details and short in-memory session history.
 - Party/squad filtering, plus an experimental diagnostic mode for all detected players.
 
+## Screenshots
+
+### Video demo
+
+[![Watch the Scuffed Details gameplay demo](images/damage-meter-overview.png)](media/scuffed-details-demo.mp4)
+
+*Click the preview to watch the demo.*
+
+### Damage meter
+
+![Damage Done meter showing player totals, DPS and contribution](images/damage-meter-overview.png)
+
+### Player details
+
+![Expanded player details with skill, target and damage-type breakdowns](images/player-details.png)
+
+### Quick breakdown
+
+![Mouseover tooltip showing skills and attack targets](images/skill-breakdown-tooltip.png)
+
 ## Important limitations
 
 - Reconstructed remote condition damage is an estimate, not an authoritative combat-log value.
