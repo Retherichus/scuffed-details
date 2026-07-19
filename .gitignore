@@ -1,0 +1,8 @@
+*.pdb
+*.lib
+*.exp
+*.log
+*.tmp
+settings.json
+logs/
+runtime/
