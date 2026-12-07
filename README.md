@@ -1,63 +1,106 @@
 # Scuffed Details!
 
-**Scuffed Details!** is a highly experimental Guild Wars 2 combat meter for the Nexus addon loader. It is a rough by-product of a personal reverse-engineering project, not a replacement for ArcDPS.
+**A WvW damage meter, squad boon table and fight logger for [Nexus](https://raidcore.gg/Nexus).** It does not need ArcDPS, and it is not a finished replacement for it.
+
+![Damage window ranking five players](images/meter.png) ![Hover view listing top skills and attack targets](images/hover.png)
 
 > [!WARNING]
-> This addon is early, patch-sensitive and not battle-tested. It may show incomplete or incorrect results, stop working after a game update, conflict with other addons, freeze or crash Guild Wars 2. Use it at your own risk.
+> **Super work in progress.** It reads the game directly, so a game update can stop it working until a new build is out. Numbers may be wrong, and it can conflict with other addons, freeze or crash Guild Wars 2. Use it at your own risk.
 
-## Features
+## Read this first
 
-- Damage done and damage taken meters.
-- Skill, target and damage-source breakdowns.
-- Reconstructed condition damage using observed applications, durations and available attributes.
-- Skill names and icons resolved through the game client.
-- Pet and minion damage attributed to its owner and consolidated under `Damage by Pets`.
-- Compact tooltips, expanded player details and short in-memory session history.
-- Party/squad filtering, plus an experimental diagnostic mode for all detected players.
+- **Early and rough.** Things will break, change and move around.
+- **The UI is placeholder** for now, including what you see in these screenshots.
+- **WvW only.** It will likely not work for PvE raids, phases and the like. PvE support is not planned.
+- **Close to ArcDPS where it counts.** In test fights your own damage, boons, cleanses, casts and weapon swaps match. Full squads are still being checked.
+- **Condition damage is simulated.** The addon works out the ticks itself from the conditions on each target. It might show a small difference compared to ArcDPS, as I account for some things differently.
+- **Logs record only what Elite Insights, LogCombiner and AxiBridge need** for WvW reports.
 
-## Screenshots
+## Why this exists
 
-### Video demo
+Earlier this year, an ArcDPS update removed individual combat timers. People kept coming to me asking if I could do something about it. I still don't know why so many of them asked me (do I look like I know what I'm doing?), but I figured it was worth a shot. I've been working on it on and off for months since.
 
-[![Watch the Scuffed Details gameplay demo](images/damage-meter-overview.png)](media/scuffed-details-demo.mp4)
+Instead of building on top of the existing ArcDPS API, I made my own DPS meter from scratch. I chose Nexus because I think it's simply the better framework: addons can be loaded, updated and reloaded without restarting the game. Also, Nexus Delta is the sexiest man alive.
 
-*Click the preview to watch the demo.*
+## Download
 
-### Damage meter
+Get `scuffed_details.dll` from [Releases](../../releases).
 
-![Damage Done meter showing player totals, DPS and contribution](images/damage-meter-overview.png)
+1. Install [Nexus](https://raidcore.gg/Nexus).
+2. Put `scuffed_details.dll` in `Guild Wars 2\addons`.
+3. Start the game, load **Scuffed Details!** in the Nexus library, and open its settings from the quick access icon or your Nexus keybind.
 
-### Player details
+**Updates:** when the game starts, the addon checks `output.rethl.net` and installs a newer build if there is one. You can turn this off under Settings, "System".
 
-![Expanded player details with skill, target and damage-type breakdowns](images/player-details.png)
+## Meter windows
 
-### Quick breakdown
+- One stat per window: damage, healing, down contribution, cleanses, strips, revives, crowd control, downs, deaths, kills and more.
+- Hover a row for a quick look, click it for the full breakdown.
+- Squad boon table with the game's own icons.
+- Six looks, window grouping and a Move mode with grid snapping.
+- Fight history, DPS clocks, and filters for NPC and siege damage.
+- Import your ArcDPS stat windows and boon table, including where they sit.
 
-![Mouseover tooltip showing skills and attack targets](images/skill-breakdown-tooltip.png)
+## Breakdown
 
-## Important limitations
+Four categories: Damage, Support, Takedowns & CC, and Survival. The pictures show a mock fight.
 
-- Reconstructed remote condition damage is an estimate, not an authoritative combat-log value.
-- Some NPC condition damage cannot be calculated accurately because their attributes are unavailable.
-- Internal game functions and layouts can move after patches. Recovery is conservative and may require an addon update.
-- The all-player mode is intended for testing and may include players outside your party or squad.
-- Session history lasts only for the current game run.
+![Damage overview with timeline, top skills and targets](images/details.png)
 
-## Installation
+![Deaths and downs recap with every hit leading to the drop](images/recap.png)
 
-1. Install the Guild Wars 2 [Nexus addon loader](https://raidcore.gg/Nexus).
-2. Close Guild Wars 2.
-3. Copy `scuffed_details.dll` into the Guild Wars 2 `addons` folder.
-4. Start the game and enable **Scuffed Details!** through Nexus.
+![Tag distance and time spent with the commander](images/positioning.png)
 
-To update, close the game and replace the existing DLL. To uninstall, close the game and remove it.
+## Profiles
 
-## Distribution and disclaimer
+Save your windows, positions, looks and boon table, or start from one of six WvW presets.
 
-This is an experimental research snapshot and is not actively maintained. Regular updates, patch fixes and support should not be expected.
+![Profiles page with a saved layout and six WvW presets](images/profiles.webp)
 
-The public release contains only the compiled DLL and documentation. If an experienced developer is genuinely interested in continuing the project or developing a broader ArcDPS alternative, they are welcome to contact **Retherichus** to discuss access to the source code. Any sharing remains at the author's discretion and subject to ArenaNet's rules.
+## WvW fight logs
 
-Scuffed Details! is not endorsed by ArenaNet, Nexus or the ArcDPS project.
+Fights are saved as ArcDPS-style `.zevtc` files, one folder per character, under `addons\ScuffedDetails\logs` unless you pick another folder. Out of the box a fight is saved when your squad has at least 10 players and is at least half of the friendly players, there are at least 10 enemies, and it lasts at least 15 seconds.
 
-Created by **Retherichus** as part of an ongoing Guild Wars 2 reverse-engineering adventure.
+![Log settings](images/logs.png)
+
+## Anime FX
+
+Optional mascots that react to spikes, kills, downs and deaths. Off until you switch it on.
+
+![Mascots reacting to a test fight](images/anime-fx.webp)
+
+![Anime FX settings with a live preview and themes](images/anime.webp)
+
+[Skin Studio](https://output.rethl.net/addons/scuffed_details/studio/)
+
+## Healing, including Healing Stats users
+
+> [!IMPORTANT]
+> **Already running the ArcDPS Healing Stats addon?** Scuffed Details and Healing Stats can't both be connected to the same healing server: it only accepts one connection per account, and both addons connect as you. Turn healing sharing off in one of them (in Scuffed Details: Settings, "Logs and healing", Healing).
+
+You always see your own healing. Seeing squadmates' healing needs **healing share**, and you choose the server when you turn it on:
+
+| Server | Who you share with |
+|---|---|
+| Healing Stats server (recommended) | ArcDPS Healing Stats users on its default server, and Scuffed Details users who pick it |
+| Scuffed Details server (`rpc.rethl.net`) | Scuffed Details users who pick it |
+
+Healing share sends your account name, combat instance ID, healing events and fight timing to that server. Nothing is sent unless you turn it on. Change it later under Settings, "Logs and healing".
+
+## Known limits
+
+- Full squads and large siege fights need more testing.
+- No missile or breakbar events, and nothing for PvE phases or encounter analysis.
+- Some NPC condition damage cannot be calculated because the NPC's attributes are not available.
+- Squad healing covers only squadmates who share on the same server.
+- Fight history lasts only for the current game run.
+
+## Feedback
+
+Tell me what you were doing and what went wrong, on Discord (`retherichus`). For a wrong number, attach the `.zevtc` from that fight.
+
+## Source, contributing and disclaimer
+
+This repository holds the compiled releases and documentation, not the source code. If you want to contribute, carry the project on or build a broader ArcDPS alternative, contact me about source access. I decide case by case, and ArenaNet's rules still apply.
+
+Scuffed Details! is not endorsed by ArenaNet, Nexus, the ArcDPS project or the Healing Stats project.
