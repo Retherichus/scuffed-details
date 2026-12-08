@@ -1,4 +1,4 @@
-# Scuffed Details! 0.2.0 (experimental)
+# Scuffed Details! 0.2.5
 
 **Super work in progress.** A WvW damage meter, squad boon table and fight logger for Nexus. It does not need ArcDPS, and it is not a finished replacement for it.
 
@@ -11,30 +11,24 @@
 - **Condition damage is simulated.** The addon works out the ticks itself from the conditions on each target. It might show a small difference compared to ArcDPS, as I account for some things differently.
 - **Logs hold only what WvW reports need**, for Elite Insights, LogCombiner and AxiBridge.
 
-## New
+## New since 0.2.0
 
-- **A redesigned breakdown window.** Four categories (Damage, Support, Takedowns & CC, Survival) with Overview, Skills, Targets and Combat Log. The number cards and columns change with the stat you are looking at.
-- **Deaths and downs recap.** See what hit you, in order, from the last time you were at 90% health or more.
-- **Down contribution per skill**, for one player or for everyone.
-- **Layout profiles.** Save your windows, positions, looks and boon table, and switch in one click. Six WvW presets are included.
-- **Mock fight** button in Settings, to set up your windows outside combat.
-- **Anime FX:** each mascot has its own switches for pulsing with the beat, glowing when it cheers, hopping in and blinking.
-- A **Move** button in the Settings header and on the Mascots tab.
+- **Updated for the game patches of 8 and 9 December.** Condition damage, weapon swaps, and facing and movement read correctly again.
+- **The addon checks its own readings.** It tells you once on screen if something looks wrong, for example after a game update, and shows the result as Readings on the About page.
+- **Should cope better with small game patches** by finding what it needs again on its own. A bigger patch can still need a new build.
+- Hover a player row to see character and account name.
+- A **Show mascots** switch that keeps the theme's borders, backgrounds and effects.
 
-## Changed
+## Fixed
 
-- Cleanses, strips and crowd control now have targets, skills, a timeline and a log in the breakdown.
-- New installs end a fight log after 15 seconds without damage (was 10).
+- Automatic update, Update now and Reinstall work again with the new Nexus version. If you have 0.2.2 or older, use Check for Updates in Nexus once.
+- Some core Warriors showed as Ranger, and some core Mesmers as Guardian, in the meter and in fight logs.
+- The meter no longer blinks blank while busy, and the shortest-fight setting now applies to history.
+- Safer and lighter reading of game data.
 
 ## Fight logs
 
-Closer to what ArcDPS records:
-
-- Siege fights: hits on siege weapons and gates, including from attackers the game does not name, are now written.
-- Condition ticks from siege weapons are no longer too high, and trebuchet toxin ticks at its flat value.
-- Buff information is included, so Elite Insights can work out boon stacks correctly.
-- Weapon swaps of pets, spirits and clones, more effects, and the movement of agents from before they entered the fight.
-- Fewer rows that should not be there, such as enemy pets and fights between players outside your squad.
+- Closer to ArcDPS on Fear, food procs, Soul Shards, pet condition damage and a few more traits and skills.
 
 ## Known gaps
 
